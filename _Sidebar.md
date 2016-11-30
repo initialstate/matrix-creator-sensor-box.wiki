@@ -1,7 +1,6 @@
 ## Matrix Creator Streaming Sensor Box
 
 - [Introduction](Home)
-- [Getting Started] (Getting-Started)
 - [**Part 1**: Setting Up the Matrix](Part-1.-Setting-Up-the-Matrix)
     - [Configuring the Pi](Part-1.-Configuring-the-Pi)
 - [**Part 2**: Sensor Time](Part-2.-Sensor Time)
