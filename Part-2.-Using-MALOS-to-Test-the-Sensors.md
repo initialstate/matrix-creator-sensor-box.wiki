@@ -11,6 +11,8 @@ sudo npm install zmq
 ```
 Once that's all done, try reading from a sensor or two!
 
+> Note: If the commands below only return values of 0, you just need to reprogram the MCU by running ```sudo /usr/share/admobilize/matrix-creator/sam3-program.bash```
+
 ### UV Sensor
 Running ```node test_uv.js``` returns the UV index (from 0 to 11) and the OMS risk level:
 ```
@@ -35,9 +37,14 @@ Sending pings every 5 seconds
   roll: -5.632237911224365 }
 ```
 > Note: Acceleration and gyro reading seem to have been added - I'm not sure if they work yet.
+
 ### Pressure Sensor
 Running ```node test_pressure.js``` returns Pressure (Pa), Altitude (m), and Temperature (C, different from the Humidity sensor's measurement):
 ```
 Sending pings every 5 seconds
 { pressure: 99557.5, altitude: 147.875, temperature: 35.0625 }
 ```
+
+Now what to do with this data? How about we send it to a dashboard!
+
+[<< Part 2: Sensor Time](Part-2.-Sensor Time) - [Part 3: Streaming >>](Part-3.-Streaming)
