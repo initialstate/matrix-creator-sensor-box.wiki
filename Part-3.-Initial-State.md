@@ -54,7 +54,7 @@ node stream_test.js
 ###Step 6: Profit
 Go back to your Initial State account in your web browser. A new data bucket called “NodeJS SDK Example” should have shown up on the left in your log shelf (you may have to refresh the page). Click on this bucket and then click on the Tiles icon to view the test data.
 
-<img src="https://cloud.githubusercontent.com/assets/10930201/20945547/5aeaf3dc-bbcd-11e6-8283-d03da0f7d705.png">
+<img alt="screen shot 2016-12-06 at 4 01 51 pm" src="https://cloud.githubusercontent.com/assets/10930201/20945599/87043e7e-bbcd-11e6-9450-f7c523a5492f.png">
 
 You are now ready to start streaming real data from the Matrix!
 
