@@ -13,19 +13,31 @@ cd /home/pi/matrix-creator-malos/src/js_test
 sudo npm install initial-state
 ```
 
-###Step 3: Testing the Streamer
+###Step 3: Creating a Test Script
+To test the streamer, create a test file:
+```
+nano stream_test.js
+```
+And copy-paste the following:
+```
+var IS = require('initial-state');
+var bucket = IS.bucket('NodeJS SDK Example', 'YOUR_ACCESS_KEY_GOES_HERE');
 
+// Push event to initial state
+bucket.push('Demo State', 'active');
+
+setTimeout(function () {
+
+    // Push another event
+    bucket.push('Demo State', 'inactive');
+
+}, 1000);
+```
+
+Before we can run this script, however, we need to add a unique **Access Key** to the second line.
 
 ###Step 4: Access Keys
-Let’s take a look at the example script that was created.
-
-
-
-```
-$ nano is_example.py
-```
-
-On line 15, you will see a line that starts with `streamer = Streamer(bucket_ ...`. This lines creates a new data bucket named “Python Stream Example” and is associated with your account. This association happens because of the `access_key=”...”` parameter on that same line. That long series of letters and numbers is your Initial State account access key. If you go to your Initial State account in your web browser, click on your username in the top right, then go to “my account”, you will find that same access key at the bottom of the page under “Streaming Access Keys”.
+On line 2, you will see a line that starts with `var bucket = IS.bucket(...`. This lines creates a new data bucket named “NodeJS SDK Example” and is associated with your account. This association happens because of the second parameter on that same line. Your Initial State account access key is a long series of letters and numbers. If you go to your Initial State account in your web browser, click on your username in the top right, then go to “my account”, you will find your access key at the bottom of the page under “Streaming Access Keys”.
 
 ![Access Keys](https://github.com/InitialState/beerfridge/wiki/img/access-keys.png)
 
@@ -35,18 +47,14 @@ Every time you create a data stream, that access key will direct that data strea
 Run the test script to make sure we can create a data stream to your Initial State account. Run the following:
 
 ```
-$ python is_example.py
+node stream_test.js
 ```
 
 ###Step 6: Profit
-Go back to your Initial State account in your web browser. A new data bucket called “Python Stream Example” should have shown up on the left in your log shelf (you may have to refresh the page). Click on this bucket and then click on the Waves icon to view the test data.
+Go back to your Initial State account in your web browser. A new data bucket called “NodeJS SDK Example” should have shown up on the left in your log shelf (you may have to refresh the page). Click on this bucket and then click on the Tiles icon to view the test data.
 
 ![Example Stream Screenshot](https://github.com/InitialState/beerfridge/wiki/img/example-stream.png)
 
-You will want to step through the Waves tutorial to familiarize yourself with how to use this data visualization tool. Next, view the data in Tiles to see this same data in dashboard form. 
+You are now ready to start streaming real data from the Matrix!
 
-![Example Stream Screenshot](https://github.com/InitialState/beerfridge/wiki/img/example-stream-tiles.png)
-
-You are now ready to start streaming real data from Wunderground and more.
-
-[<< Part 1: How to Use the Wunderground API](Part-1.-How-to-Use-the-Wunderground-API) - [Part 1: A Wunderground Dashboard >>](Part-1.-A-Wunderground-Dashboard)
+[<< Part 3: Streaming](Part-3.-Streaming) - [Part 3: The Code >>](Part-3.-The-Code)
