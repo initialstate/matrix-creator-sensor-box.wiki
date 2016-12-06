@@ -1,4 +1,7 @@
-The Matrix is wonderful because it is stuffed full of sensors. On it's lovely circular board you'll find sensors to measure temperature, humidity, pressure, UV, altitude, pitch, yaw, and roll.
+The Matrix is wonderful because it is stuffed full of sensors. On it's lovely circular board you'll find sensors to measure temperature, humidity, pressure, UV, altitude, pitch, yaw, and roll, among other things! You can see everything the Matrix comes with in the diagram below:
+
+<img src="https://storage.googleapis.com/packages.matrix.one/wiki-images/hardware/matrixlabs_creator_block.jpg">
+> Credit: https://matrix-io.github.io/matrix-documentation/Reference/overview/
 
 I'm going to go over how to read from all of those and then stream it over to a dashboard!
 
