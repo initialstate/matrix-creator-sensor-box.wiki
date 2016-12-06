@@ -33,6 +33,7 @@ setTimeout(function () {
 
 }, 1000);
 ```
+Save the script with Ctl-x, y.
 
 Before we can run this script, however, we need to add a unique **Access Key** to the second line.
 
