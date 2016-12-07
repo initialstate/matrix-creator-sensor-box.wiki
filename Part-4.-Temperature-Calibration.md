@@ -24,6 +24,8 @@ Applying the equation ```temp_calibrated = temp - ((cpu_temp - temp)/0.8469)```,
 
 <img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/20986000/738f4752-bc8c-11e6-82ca-9e1d7c1b8310.png">
 
-You can run this calibration correction on the Pi itself, _or_ you can apply it to the signal inside of your Initial State dashboard using [real-time expressions](http://support.initialstate.com/knowledgebase/topics/131725-real-time-expressions). My new signal, complete with calibration factor, looked like this: ```=convert([Temperature Raw],"c","f")-(([CPU Temperature]-convert([Temperature Raw],"c","f"))/0.8468835)```
+You can run this calibration correction on the Pi itself, _or_ you can apply it to the signal inside of your Initial State dashboard using [real-time expressions](http://support.initialstate.com/knowledgebase/topics/131725-real-time-expressions). My new signal, complete with calibration factor, looked like this: ```=convert([Temperature Raw],"c","f")-(([CPU Temperature]-convert([Temperature Raw],"c","f"))/0.8468835)```.
+
+You'll notice that I also recorded the humidity for comparison. Aside from the initial difference of about 3%, the readings became almost identical after a few hours. So that reading seems reliable.
 
 [<< Part 4: Your Personal Dashboard](Part-4.-Your-Personal-Dashboard)
