@@ -10,7 +10,7 @@ temp_calibrated = temp - ((cpu_temp - temp)/FACTOR)
 
 We can find the factor by recording the actual temperature and solving for it.
 
-In order to find the actual temperature in the room, we need a different temperature sensor setup. Using a DHT22 sensor ([setup instructions here](https://learn.adafruit.com/dht-humidity-sensing-on-raspberry-pi-with-gdocs-logging/software-install-updated) and script [here](https://github.com/initialstate/wunderground-sensehat/blob/master/ActualTemp.py)), we can record and visualize both temperatures simultaneously:
+In order to find the actual temperature in the room, we need a different temperature sensor setup. Using a DHT22 sensor ([setup instructions here](https://learn.adafruit.com/dht-humidity-sensing-on-raspberry-pi-with-gdocs-logging/software-install-updated) and script [here](https://github.com/initialstate/matrix-creator-sensor-box/blob/master/actual_temp.py)), we can record and visualize both temperatures simultaneously:
 
 <img width="1152" alt="screenshot5" src="https://cloud.githubusercontent.com/assets/10930201/20985138/c299b5f2-bc88-11e6-98b7-1ea4c030bf2f.png">
 
