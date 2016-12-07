@@ -52,7 +52,11 @@ Lines 124-180 handle updating each sensor reading. This section is where we both
 That's all there is to it! Run the script with ```node matrix_sensors.js``` and watch your data pop up in Initial State!
 
 ##Starting the Script on Boot
-If you'd like your sensor readings to start anytime the Pi boots up (like if it lost power for some reason), the best tool is called [crontab](http://www.adminschoice.com/crontab-quick-reference). It comes installed on the Pi, so we can just use it:
+If you'd like your sensor readings to start anytime the Pi boots up (like if it lost power for some reason), the best tool is called [crontab](http://www.adminschoice.com/crontab-quick-reference). It comes installed on the Pi, so we can just use it immediately.
+
+Before you start crontab, however, _make sure you uncomment lines 15-22 inside of matrix_sensors.js_. Just delete the "//" before each line. This section tells our script to wait 1 minute before trying to do anything. It's a crude but easy way to get around the time it takes for the Pi to connect to the internet and start MALOS.
+
+Now start crontab:
 ```
 sudo crontab -e
 ```
