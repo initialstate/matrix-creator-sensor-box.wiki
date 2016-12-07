@@ -11,19 +11,6 @@ Our script begins with all of the modules we need to include. Each sensor has a 
 Make sure to put your Initial State access key on line 25!
 
 ```javascript
-// Adapted from the Matrix-Creator-Malos repo
-
-// We connect to the creator with IP and port
-// The IP is the Pi's local IP
-// By default, MALOS has its 0MQ ports open to the world
-
-// Every device is identified by a base port. Then the mapping works
-// as follows:
-// BasePort     => Configuration port. Used to config the device.
-// BasePort + 1 => Keepalive port. Send pings to this port.
-// BasePort + 2 => Error port. Receive errros from device.
-// BasePort + 3 => Data port. Receive data from device.
-
 var creator_ip = '127.0.0.1'
 var creator_humidity_base_port = 20013 + 4 // port for Humidity driver.
 var creator_pressure_base_port = 20013 + (4 * 3) // port for Pressure driver.
