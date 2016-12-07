@@ -12,20 +12,18 @@ We can find the factor by recording the actual temperature and solving for it.
 
 In order to find the actual temperature in the room, we need a different temperature sensor setup. Using a DHT22 sensor ([setup instructions here](https://learn.adafruit.com/dht-humidity-sensing-on-raspberry-pi-with-gdocs-logging/software-install-updated) and script [here](https://github.com/initialstate/wunderground-sensehat/blob/master/ActualTemp.py)), we can record and visualize both temperatures simultaneously:
 
-<img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/17868117/0e0b6338-6873-11e6-99a6-bfa2987aa723.png">
+<img width="1152" alt="screenshot5" src="https://cloud.githubusercontent.com/assets/10930201/20985138/c299b5f2-bc88-11e6-98b7-1ea4c030bf2f.png">
 
-The result reveals that the Sense HAT's reading is off by 5-6 degrees Fahrenheit pretty consistently.
+The result reveals that the Matrix's "calibrated" reading is off by 7-8 degrees Fahrenheit pretty consistently.
 
-Adding the CPU temperature into the mix ([with this script](https://github.com/initialstate/wunderground-sensehat/blob/master/CPUTemp.py)), first off shows that it is extremely hot, and second off reveals a sort of wave that the Sense HAT measurement mimics.
+Adding the CPU temperature into the mix (orange line) [with this script](https://github.com/initialstate/matrix-creator-sensor-box/blob/master/cpu_temp.py), first off shows that it is extremely hot, and second off reveals a sort of wave that the Matrix measurement mimics.
 
-<img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/17869590/9994e856-6879-11e6-9d9e-720133b99db6.png">
+After recording for about 24 hours, I solved for the factor using six different readings at six different points in time. Averaging the factor values gave a final factor value of 0.8469.
 
-After recording for about 24 hours, I solved for the factor using six different readings at six different points in time. Averaging the factor values gave a final factor value of 5.466.
+Applying the equation ```temp_calibrated = temp - ((cpu_temp - temp)/0.8469)```, the calibrated temperature came to within 1-3 degrees of the actual temperature reading:
 
-Applying the equation ```temp_calibrated = temp - ((cpu_temp - temp)/5.466)```, the calibrated temperature came to within one degree of the actual temperature reading:
+<img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/20986000/738f4752-bc8c-11e6-82ca-9e1d7c1b8310.png">
 
-<img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/17869811/8b2a5296-687a-11e6-965e-60d849421ae9.png">
+You can run this calibration correction on the Pi itself, _or_ you can apply it to the signal inside of your Initial State dashboard using [real-time expressions](http://support.initialstate.com/knowledgebase/topics/131725-real-time-expressions). My new signal, complete with calibration factor, looked like this: ```=convert([Temperature Raw],"c","f")-(([CPU Temperature]-convert([Temperature Raw],"c","f"))/0.8468835)```
 
-You can run this calibration correction on the Pi itself, inside of the wunderground_sensehat.py script. 
-
-[<< Part 3: Hyper-Local Weather Dashboard](Part-3.-Hyper-Local-Weather-Dashboard) - [Part 4: (Bonus) Add a Map to Your Dashboard >>](Part-4.-Add-a-Map-to-Your-Dashboard)
+[<< Part 4: Your Personal Dashboard](Part-4.-Your-Personal-Dashboard)
