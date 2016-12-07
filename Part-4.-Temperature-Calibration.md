@@ -14,7 +14,7 @@ In order to find the actual temperature in the room, we need a different tempera
 
 <img width="1152" alt="screenshot5" src="https://cloud.githubusercontent.com/assets/10930201/20985138/c299b5f2-bc88-11e6-98b7-1ea4c030bf2f.png">
 
-The result reveals that the Matrix's "calibrated" reading is off by 7-8 degrees Fahrenheit pretty consistently.
+The result reveals that the Matrix's "calibrated" reading is off by 7-8 degrees Fahrenheit pretty consistently (the green line is the actual temperature).
 
 Adding the CPU temperature into the mix (orange line) [with this script](https://github.com/initialstate/matrix-creator-sensor-box/blob/master/cpu_temp.py), first off shows that it is extremely hot, and second off reveals a sort of wave that the Matrix measurement mimics.
 
