@@ -47,8 +47,9 @@ Now start crontab:
 ```
 sudo crontab -e
 ```
-You may be prompted to choose a text editor. Just press enter for the default (nano). Now scroll down past all of the comments to the bottom of the file. Here we are going to tell it that we want matrix_sensors.js to run at boot:
+You may be prompted to choose a text editor. Just press enter for the default (nano). Now scroll down past all of the comments to the bottom of the file. Here we are going to tell it that we want matrix_sensors.js to run at boot. We also kill MALOS if it's already running and start it again to make sure it's running before we run our script:
 ```
+@reboot sudo pkill malos -9 && malos
 @reboot node /home/pi/matrix-creator-malos/src/js_test/matrix_sensors.js &
 ```
 Change the file path if your Matrix directory isn't in the Pi's home directory. Now just save the edited file with Ctl-x, y and reboot your Pi to see if it worked!
