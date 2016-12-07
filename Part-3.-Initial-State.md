@@ -18,7 +18,7 @@ To test the streamer, create a test file:
 ```
 nano stream_test.js
 ```
-And copy-paste the following (also found [here](https://github.com/initialstate/matrix-creator-sensor-box/blob/master/stream_test.js):
+And copy-paste the following (also found [here](https://github.com/initialstate/matrix-creator-sensor-box/blob/master/stream_test.js)):
 ```
 var IS = require('initial-state');
 var bucket = IS.bucket('NodeJS SDK Example', 'YOUR_ACCESS_KEY_GOES_HERE');
