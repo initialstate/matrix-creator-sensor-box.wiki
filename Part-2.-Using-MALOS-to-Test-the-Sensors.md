@@ -47,4 +47,4 @@ Sending pings every 5 seconds
 
 Now what to do with this data? How about we send it to a dashboard!
 
-[<< Part 2: Sensor Time](Part-2.-Sensor Time) - [Part 3: Streaming >>](Part-3.-Streaming)
+[<< Part 2: Sensor Time](Part-2.-Sensor-Time) - [Part 3: Streaming >>](Part-3.-Streaming)
