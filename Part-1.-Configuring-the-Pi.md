@@ -54,4 +54,4 @@ sudo reboot
 
 Now we're ready to read from some sensors!
 
-[<< Part 1: Setting Up the Matrix](Part-1.-Setting-Up-the-Matrix) - [Part 2: Sensor Time >>](Part-2.-Sensor Time)
+[<< Part 1: Setting Up the Matrix](Part-1.-Setting-Up-the-Matrix) - [Part 2: Sensor Time >>](Part-2.-Sensor-Time)
