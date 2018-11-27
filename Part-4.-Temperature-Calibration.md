@@ -2,7 +2,7 @@ You may notice that your Matrix's temperature readings seem a bit high - that's 
 
 The Humidity sensor claims to calibrate its raw temperature reading, but it does so off of a single number. Since the CPU temperature is affecting the reading, it will fluctuate, not remain constant. To make the temperature sensor useful, we need to either get the Matrix away from the Pi (which would eliminate the important benefit of being a compact solution) or try to calibrate the temperature sensor reading. The CPU is the primary cause of the parasitic heat affecting our temperature sensor, so we need to figure out the correlation. 
 
-[When reviewing the Enviro pHAT for the Pi Zero](http://blog.initialstate.com/tutorial-review-enviro-phat-for-raspberry-pi/) we came up with an equation to account for the CPU temperature affecting a hat's temperature reading. We just need the CPU temperature and a scaling factor to calculate the calibrated temperature:
+When reviewing the Enviro pHAT for the Pi Zero we came up with an equation to account for the CPU temperature affecting a hat's temperature reading. We just need the CPU temperature and a scaling factor to calculate the calibrated temperature:
 
 ```
 temp_calibrated = temp - ((cpu_temp - temp)/FACTOR)
@@ -24,7 +24,7 @@ Applying the equation ```temp_calibrated = temp - ((cpu_temp - temp)/0.8469)```,
 
 <img width="100%" src="https://cloud.githubusercontent.com/assets/10930201/20986000/738f4752-bc8c-11e6-82ca-9e1d7c1b8310.png">
 
-You can run this calibration correction on the Pi itself, _or_ you can apply it to the signal inside of your Initial State dashboard using [real-time expressions](http://support.initialstate.com/knowledgebase/topics/131725-real-time-expressions). My new signal, complete with calibration factor, looked like this: ```=convert([Temperature Raw],"c","f")-(([CPU Temperature]-convert([Temperature Raw],"c","f"))/0.8468835)```.
+You can run this calibration correction on the Pi itself, _or_ you can apply it to the signal inside of your Initial State dashboard using [real-time expressions](https://support.initialstate.com/hc/en-us/articles/360002999932-Introduction-to-Real-Time-Expressions?utm_source=github&utm_medium=article&utm_campaign=%5BS%5D%20-%20%5BTut%5D%20-%20Matrix%20Creator%20Sensor%20Box%20-%20%5BFUS%5D%20-%20Expressions). My new signal, complete with calibration factor, looked like this: ```=convert([Temperature Raw],"c","f")-(([CPU Temperature]-convert([Temperature Raw],"c","f"))/0.8468835)```.
 
 You'll notice that I also recorded the humidity for comparison. Aside from the initial difference of about 3%, the readings became almost identical after a few hours. So that reading seems reliable.
 
